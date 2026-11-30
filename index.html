@@ -510,4 +510,51 @@ section.layer{padding:120px 0;position:relative}
  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});rv.forEach(function(el){io.observe(el)})}else{rv.forEach(function(el){el.classList.add('in')})}
 })();
 </script>
+<!--PLAYER-->
+<style>
+#rp{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999;font-family:Satoshi,system-ui,sans-serif;color:#fafafa}
+#rp .bar{display:flex;align-items:center;gap:6px;background:#09090b;border-radius:100px;padding:6px 8px 6px 6px;box-shadow:0 14px 34px -12px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08)}
+#rp button,#rp a{all:unset;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;border-radius:100px}
+#rp .disc{width:40px;height:40px;border-radius:50%;background:repeating-radial-gradient(circle,#18181b 0 2px,#27272a 2px 3px);position:relative;flex:none;animation:spin 3.2s linear infinite;animation-play-state:paused}
+#rp .disc::after{content:"";position:absolute;inset:13px;border-radius:50%;background:#09b001;box-shadow:inset 0 0 0 4px #09b001,inset 0 0 0 5px #09090b}
+#rp.spin .disc{animation-play-state:running}
+#rp .now{display:flex;flex-direction:column;line-height:1.15;padding:0 6px;min-width:0;max-width:210px}
+#rp .now small{white-space:nowrap;font-size:10px;color:#a1a1aa;letter-spacing:.04em;text-transform:uppercase;font-weight:500}
+#rp .now b{font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#rp .ctl{width:34px;height:34px;color:#e4e4e7}
+#rp .ctl:hover{background:#27272a}
+#rp .ctl svg{width:16px;height:16px;fill:currentColor}
+#rp .home{height:34px;padding:0 12px;font-size:12px;font-weight:500;background:#fafafa;color:#09090b;margin-left:2px}
+#rp button:focus-visible,#rp a:focus-visible{outline:2px solid #09b001;outline-offset:2px}
+#rp .list{position:absolute;bottom:62px;left:50%;transform:translateX(-50%) translateY(8px);width:290px;background:#09090b;border-radius:22px;padding:10px;opacity:0;pointer-events:none;transition:.25s;box-shadow:0 20px 40px -16px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08)}
+#rp.open .list{opacity:1;pointer-events:auto;transform:translateX(-50%)}
+#rp .list p{font-size:10px;color:#71717a;text-transform:uppercase;letter-spacing:.06em;padding:4px 10px 8px;font-weight:500}
+#rp .list a{display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:12px;font-size:13px;width:100%;box-sizing:border-box;justify-content:flex-start}
+#rp .list a:hover{background:#18181b}
+#rp .list a i{font-style:normal;color:#71717a;font-variant-numeric:tabular-nums;font-size:11px;width:18px}
+#rp .list a.cur{background:#18181b}
+#rp .list a.cur::after{content:"";margin-left:auto;width:7px;height:7px;border-radius:50%;background:#09b001}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (max-width:480px){#rp .now{max-width:130px}#rp .now small{font-size:9px;letter-spacing:.02em}#rp .home span{display:none}#rp .home{padding:0 10px}}
+@media (prefers-reduced-motion:reduce){#rp .disc{animation:none}}
+</style>
+<nav id="rp" aria-label="Project player"><div class="list" id="rpl" role="menu"><p>Tracklist</p></div>
+<div class="bar"><button class="disc" id="rpd" aria-label="Show all projects" aria-expanded="false"></button>
+<div class="now"><small id="rpn"></small><b id="rpt"></b></div>
+<a class="ctl" id="rpp" aria-label="Previous project"><svg viewBox="0 0 16 16"><path d="M3 2h2v12H3zM14 2v12L6 8z"/></svg></a>
+<a class="ctl" id="rpx" aria-label="Next project"><svg viewBox="0 0 16 16"><path d="M11 2h2v12h-2zM2 2v12l8-6z"/></svg></a>
+<a class="home" id="rph" aria-label="Back to home"><svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><path d="M8 1.5 1 7.5h2V14h4v-4h2v4h4V7.5h2z"/></svg><span style="margin-left:6px">Home</span></a></div></nav>
+<script>
+(()=>{const B='https://piperintech.github.io/fnol-behind-the-form/',HOME='https://manuelagonzalezp.framer.website/',CUR='fnol';
+const T=[['fnol','SNAP · Behind a simple form',''],['snap-rebrand','SNAP · The rebrand','snap-rebrand/'],['solaria','SOLARIA · Garage to #1','solaria/'],['lcslm','LCSLM · Cards on the table','lcslm/'],['ailive','aiLive · One podcast, a revolution','ailive/'],['sir-pieper','Sir Pieper · The family table','sir-pieper/'],['hats','All the hats I\'ve worn','hats/']];
+const i=Math.max(0,T.findIndex(t=>t[0]===CUR)),n=T.length,$=id=>document.getElementById(id),rp=$('rp');
+$('rpn').textContent='Now playing · '+String(i+1).padStart(2,'0')+'/'+String(n).padStart(2,'0');$('rpt').textContent=T[i][1];
+$('rpp').href=B+T[(i-1+n)%n][2];$('rpx').href=B+T[(i+1)%n][2];$('rph').href=HOME;
+const l=$('rpl');T.forEach((t,k)=>{const a=document.createElement('a');a.href=B+t[2];a.role='menuitem';a.innerHTML='<i>'+String(k+1).padStart(2,'0')+'</i>'+t[1];if(k===i)a.className='cur';l.appendChild(a)});
+$('rpd').onclick=e=>{e.stopPropagation();const o=rp.classList.toggle('open');$('rpd').setAttribute('aria-expanded',o)};
+document.addEventListener('click',e=>{if(!rp.contains(e.target))rp.classList.remove('open')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')rp.classList.remove('open')});
+let st;addEventListener('scroll',()=>{rp.classList.add('spin');clearTimeout(st);st=setTimeout(()=>rp.classList.remove('spin'),400)},{passive:true});
+})();
+</script>
 </body></html>
