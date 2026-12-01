@@ -191,6 +191,30 @@ dialog.pop{margin:auto;border:0;padding:0;border-radius:28px;width:min(1000px,94
 dialog.pop::backdrop{background:rgba(9,9,11,.55);backdrop-filter:blur(3px)}
 dialog.pop .popin{padding:clamp(24px,4vw,44px)}
 dialog.pop .x{position:sticky;float:right;top:14px;margin:14px 14px 0 0;width:40px;height:40px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:15px;cursor:pointer;z-index:2}
+.pg{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+.pc{border-radius:20px;overflow:hidden;background:var(--soft);display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.pc:hover{transform:translateY(-4px)}
+.pc .th{aspect-ratio:3/2;overflow:hidden;background:#0b0b0c;position:relative}
+.pc .th img{width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.pc:hover .th img{transform:scale(1.04)}
+.pc .th.weeks{background:#fafafa radial-gradient(circle,#18181b 1.6px,transparent 2px) 0 0/9px 9px}
+.pc .th.weeks::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 0 58%,#fafafa 58%)}
+.pc .th.weeks span{position:absolute;left:14px;bottom:10px;z-index:1;font-family:"Mazzy TM";font-size:30px;color:var(--ink)}
+.pc .m{padding:13px 15px 15px;display:flex;flex-direction:column;gap:5px;flex:1}
+.pc .tg{align-self:flex-start;font-size:11px;font-weight:500;color:var(--mut);background:#fff;border-radius:100px;padding:3px 9px}
+.pc h3{font-weight:500;font-size:18px;letter-spacing:-.02em}
+.pc p{font-size:13px;color:var(--mut);line-height:1.45}
+.pc .op{margin-top:auto;padding-top:6px;font-size:12px;font-weight:500}
+.drawer{margin-top:34px;border-top:1px dashed var(--line);padding-top:22px}
+.drawer h3{font-weight:500;font-size:22px;letter-spacing:-.03em}.drawer h3 .mz{font-size:1.25em}
+.drawer>p{font-size:14px;color:var(--mut);margin-top:4px}
+.brands{list-style:none;margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+.brands li{display:flex;gap:14px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)}
+.brands b{font-weight:500;min-width:112px;font-size:15px}
+.brands span{font-size:13px;color:var(--mut);line-height:1.45;flex:1}
+.brands i{font-style:normal;font-size:11px;color:var(--mut);border:1px solid var(--line);border-radius:100px;padding:2px 8px;white-space:nowrap}
+@media (max-width:900px){.pg{grid-template-columns:1fr 1fr}.brands{grid-template-columns:1fr}}
+@media (max-width:480px){.brands b{min-width:90px}}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="hr" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter><filter id="hw" x="-15%" y="-15%" width="130%" height="130%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="3" seed="7" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="6"/></filter></defs></svg><div class="layout">
@@ -198,7 +222,7 @@ dialog.pop .x{position:sticky;float:right;top:14px;margin:14px 14px 0 0;width:40
  <div class="banner"></div>
  <div class="who"><img class="av" src="https://framerusercontent.com/images/j9nTGDSRQET0Fzr6453buTu6vvo.jpg" alt="Manuela Gonzalez Piper"><div><b>Manuela Gonzalez Piper</b><span class="chip">Product Builder</span></div></div>
  <p class="intro">I'm Manu. I study people before I build for them: bilingual AI, internal systems, and brands from zero.</p>
- <nav><a href="#work" class="on">Work <span>→</span></a><a href="#services">What I do <span>→</span></a><a href="#about">About <span>→</span></a><a href="#notes" id="notesLink">Field notes <span>→</span></a><a href="#contact">Contact <span>→</span></a></nav>
+ <nav><a href="#work" class="on">Work <span>→</span></a><a href="#playground">Playground <span>→</span></a><a href="#services">What I do <span>→</span></a><a href="#about">About <span>→</span></a><a href="#notes" id="notesLink">Field notes <span>→</span></a><a href="#contact">Contact <span>→</span></a></nav>
  <div class="soc"><a href="https://www.linkedin.com/in/manuela-gonzalez-pieper" target="_blank" rel="noopener">in</a><a href="https://github.com/piperintech" target="_blank" rel="noopener">GH</a><a href="mailto:manuelagonzalezp@hotmail.com">@</a></div>
 </aside>
 <main>
@@ -224,6 +248,15 @@ dialog.pop .x{position:sticky;float:right;top:14px;margin:14px 14px 0 0;width:40
   <div class="grid" id="grid"></div>
  </section>
 
+
+ <section id="playground" class="rv">
+  <span class="eye">Playground</span>
+  <div class="sh"><h2>Side <span style="color:var(--mut)">quests</span></h2><span class="q">never shipped, never stopped</span></div>
+  <p style="color:var(--mut);margin-top:10px">Small things I built for one person, one problem, or just for fun. Most never got a launch post.</p>
+  <div class="pg"><a class="pc" href="https://piperintech.github.io/xfiles/" target="_blank" rel="noopener"><div class="th"><img loading="lazy" src="img/play/xfiles.jpg" alt="XFILES screenshot"></div><div class="m"><span class="tg">Personal</span><h3>XFILES</h3><p>Learn Spanish through love songs. Tap any word to hear it, plus a breakfast mode for morning Spanish.</p><span class="op">Open ↗</span></div></a><a class="pc" href="https://piperintech.github.io/room2033/" target="_blank" rel="noopener"><div class="th"><img loading="lazy" src="img/play/room2033.jpg" alt="Room2033 screenshot"></div><div class="m"><span class="tg">Personal</span><h3>Room2033</h3><p>My vinyl shelf as a record player: what I own, what I'm hunting, the songs I'd save from a fire.</p><span class="op">Open ↗</span></div></a><a class="pc" href="https://piperintech.github.io/life-in-weeks/" target="_blank" rel="noopener"><div class="th weeks" aria-hidden="true"><span>52 × 90</span></div><div class="m"><span class="tg">Experiment</span><h3>Life in Weeks</h3><p>Your whole life as a grid of weeks. A small daily nudge to spend time on purpose.</p><span class="op">Open ↗</span></div></a><a class="pc" href="https://piperintech.github.io/PTAtracker/" target="_blank" rel="noopener"><div class="th"><img loading="lazy" src="img/play/ptatracker.jpg" alt="PTA Tracker screenshot"></div><div class="m"><span class="tg">For a teammate</span><h3>PTA Tracker</h3><p>A playful time-off tracker: logs hours, warns before the yearly limit, shows the impact of each day away.</p><span class="op">Open ↗</span></div></a></div>
+  <div class="drawer"><h3>Brands in the <span class="mz">drawer</span></h3><p>Named, sketched and planned. Waiting for their moment.</p>
+   <ul class="brands"><li><b>Monamor</b><span>Jewelry. "Made of love, made to love."</span><i>concept</i></li><li><b>Intermezzo</b><span>A transparent CD player and curated playlist CDs, for slow listening.</span><i>concept</i></li><li><b>Journey97</b><span>Leather goods built around one object: the journal.</span><i>concept</i></li><li><b>Siete Primos</b><span>Responsible hunting apparel, born from seven cousins.</span><i>concept</i></li><li><b>STAMINA</b><span>A fitness tracker plus a marketplace for the gear that actually works.</span><i>concept</i></li></ul></div>
+ </section>
  <section id="services" class="rv">
   <span class="eye">What I do</span>
   <div class="sh"><h2>What I do</h2><span class="q">I figure things out.</span></div>
