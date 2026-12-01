@@ -1,7 +1,18 @@
-# Everything behind a simple form
+# Manuela Gonzalez Piper — portfolio
 
-A scroll-through case study by **Manuela Gonzalez Piper**: the ten layers behind SNAP Insurance's one-page, bilingual claim form, from the front door to the decision not to launch an AI voice agent.
+Builder & artist. Bilingual AI, internal systems, and brands from zero.
 
-**Live:** https://piperintech.github.io/fnol-behind-the-form/
+**Live:** https://piperintech.github.io/piperintech-portfolio/
 
-Built at SNAP Insurance together with vendor partner Inaza. Every screen and number on the page is recreated for illustration; no real customer information is shown.
+| Page | Path |
+|---|---|
+| Home | `/` |
+| SNAP · Behind a simple form (FNOL) | `/fnol/` |
+| SNAP · The rebrand | `/snap-rebrand/` |
+| SOLARIA · Garage to #1 | `/solaria/` |
+| LCSLM · Cards on the table | `/lcslm/` |
+| aiLive · One podcast, a revolution | `/ailive/` |
+| Sir Pieper · The family table | `/sir-pieper/` |
+| All the hats I've worn | `/hats/` |
+
+`/me/` redirects to the home page. Links between pages are relative, so the site works under any repo name.
