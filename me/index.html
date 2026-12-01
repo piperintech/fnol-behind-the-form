@@ -146,6 +146,23 @@ footer .mz{font-size:26px;color:var(--ink)}
  .filters{display:flex;flex-wrap:wrap}.strip{margin:28px -24px 0}.strip img{width:120px;height:120px}
  .mtop nav a:nth-child(n+3){display:none}.pills{flex-wrap:wrap;border-radius:22px}#copy{font-size:12px;padding:8px 10px}.pills>.pill:last-child{font-size:12px}.based{display:none}section{padding:24px 20px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+.hatsbar{display:inline-flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center;background:var(--soft);border-radius:24px;padding:10px 12px 10px 18px}
+.hatsbar .hl{font-size:14px;font-weight:500}.hatsbar .hl .mz{font-size:24px}
+.mhs{display:flex;gap:4px}
+.mh{margin:0;width:58px;text-align:center;position:relative}
+.mh svg{width:58px;height:auto;display:block;overflow:visible;animation:hbob 2.8s ease-in-out infinite;animation-delay:var(--d);transform-origin:50% 85%}
+.mh svg *{stroke:#1c1917;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.mh .s{fill:none}.mh .w{fill:#fff}.mh .z,.mh .g{fill:var(--a)}.mh .k{fill:var(--b)}.mh .gs{fill:none;stroke:var(--b);stroke-width:4}.mh .ws{fill:none;stroke:#fff;stroke-width:3}.mh .bs{fill:none;stroke:var(--a);stroke-width:7}
+.mh figcaption{position:absolute;left:50%;top:-26px;transform:translateX(-50%);white-space:nowrap;font-size:11px;background:var(--ink);color:#fff;padding:3px 8px;border-radius:100px;opacity:0;transition:.2s;pointer-events:none}
+.mh:hover figcaption{opacity:1}.mh:hover svg{animation-duration:.6s}
+@keyframes hbob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-5px) rotate(4deg)}}
+.seemore{font:inherit;font-size:13px;font-weight:500;padding:9px 14px;border-radius:100px;border:0;background:var(--ink);color:#fff;cursor:pointer}
+dialog#hatsDlg{border:0;padding:0;border-radius:28px;width:min(1100px,94vw);height:min(860px,88vh);overflow:hidden;box-shadow:0 30px 80px -20px rgba(0,0,0,.5)}
+dialog#hatsDlg::backdrop{background:rgba(9,9,11,.55);backdrop-filter:blur(3px)}
+dialog#hatsDlg iframe{width:100%;height:100%;border:0;display:block}
+dialog#hatsDlg .x{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:15px;cursor:pointer;z-index:2}
+@media (max-width:720px){.hatsbar{border-radius:22px;padding:12px}.mh,.mh svg{width:48px}}
+@media (prefers-reduced-motion:reduce){.mh svg{animation:none}}
 </style></head>
 <body>
 <div class="layout">
@@ -164,7 +181,7 @@ footer .mz{font-size:26px;color:var(--ink)}
  </div>
 
  <section class="hero">
-  <a class="badge" href="https://piperintech.github.io/fnol-behind-the-form/hats/"><span class="st"><i style="background-image:url(../img/covers/hats.jpg)"></i><i style="background-image:url(https://framerusercontent.com/images/j9nTGDSRQET0Fzr6453buTu6vvo.jpg)"></i></span>All the hats I've worn →</a>
+  <div class="hatsbar"><span class="hl">All the <span class="mz">hats</span> I've worn</span><div class="mhs"><figure class="mh" style="--a:#e3b33c;--b:#d8492c;--d:0.0s"><svg viewBox="0 0 120 92" aria-hidden="true"><path class="w" d="M24 70 L18 28 L42 48 L60 18 L78 48 L102 28 L96 70Z"/><path class="k" d="M24 70 H96 V80 H24Z"/><circle class="g" cx="18" cy="28" r="4.5"/><circle class="g" cx="60" cy="18" r="4.5"/><circle class="g" cx="102" cy="28" r="4.5"/><circle class="z" cx="60" cy="58" r="5"/></svg><figcaption>Founder</figcaption></figure><figure class="mh" style="--a:#2fa82f;--b:#2c3170;--d:0.25s"><svg viewBox="0 0 120 92" aria-hidden="true"><path class="g" d="M26 64 Q26 26 60 26 Q94 26 94 64Z"/><path class="s" d="M54 27 V64 M66 27 V64"/><path class="w" d="M14 64 H106 Q106 72 98 72 H22 Q14 72 14 64Z"/></svg><figcaption>Project manager</figcaption></figure><figure class="mh" style="--a:#8e2a6b;--b:#e3b33c;--d:0.5s"><svg viewBox="0 0 120 92" aria-hidden="true"><path class="k" d="M16 54 Q14 30 58 28 Q106 28 104 48 Q100 62 72 62 L44 62 Q18 62 16 54Z"/><path class="s" d="M58 28 l3 -9"/><path class="s" d="M42 62 Q60 69 74 62"/><circle class="g" cx="86" cy="42" r="5"/><path class="ws" d="M30 44 Q40 36 52 38"/></svg><figcaption>Creative director</figcaption></figure><figure class="mh" style="--a:#3e6dc6;--b:#2c3170;--d:0.75s"><svg viewBox="0 0 120 92" aria-hidden="true"><path class="bs" d="M28 60 Q26 20 60 20 Q94 20 92 60"/><rect class="g" x="16" y="50" width="20" height="30" rx="8"/><rect class="g" x="84" y="50" width="20" height="30" rx="8"/><path class="s" d="M26 80 Q32 94 52 90"/><circle class="k" cx="55" cy="90" r="3.5"/><path class="s" d="M50 40 q10 -8 20 0 M54 46 q6 -4 12 0"/></svg><figcaption>Podcast strategist</figcaption></figure><figure class="mh" style="--a:#2c3170;--b:#d8492c;--d:1.0s"><svg viewBox="0 0 120 92" aria-hidden="true"><path class="k" d="M40 68 L38 20 Q60 14 82 20 L80 68Z"/><ellipse class="k" cx="60" cy="19" rx="22" ry="5"/><path class="g" d="M39 58 Q60 62 81 58 L81 50 Q60 54 39 50Z"/><path class="k" d="M22 70 Q60 60 98 70 Q60 80 22 70Z"/><path class="ws" d="M47 28 V44"/></svg><figcaption>Brand builder</figcaption></figure></div><button class="seemore" id="hatsOpen" type="button">See more <span aria-hidden="true">+</span></button></div>
   <h1>Hi, I'm <span class="mz">Manuela</span><br>Builder <span class="key" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 3h5l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v5a2 2 0 0 1-2 2A18 18 0 0 1 2 5a2 2 0 0 1 2-2"/></svg></span> &amp; Artist</h1>
   <div class="strip" aria-hidden="true"><div class="rail" id="rail"></div></div>
   <p class="note">Mini disclaimer: I never had a portfolio, because I always delivered and moved on. So I built this one from what I had in my Drive. If there's anything you want to see, ask. Websites? Tons. A book? Yep. Videos? Tons. Pictures of my whiteboard? Messy, yes. Cards? Yup.</p>
@@ -237,6 +254,7 @@ footer .mz{font-size:26px;color:var(--ink)}
  <footer><span>© 2026 Manuela Gonzalez Piper · Dallas, Texas</span><span>Different hats. Same <span class="mz">head.</span></span></footer>
 </main>
 </div>
+<dialog id="hatsDlg" aria-label="All the hats I've worn"><button class="x" id="hatsClose" type="button" aria-label="Close">✕</button><iframe id="hatsFrame" title="All the hats I've worn" loading="lazy"></iframe></dialog>
 <div class="toast" id="toast">Email copied ✓</div>
 <script>
 const S='https://piperintech.github.io/fnol-behind-the-form/';
@@ -246,8 +264,7 @@ const P=[
  {s:'lcslm/',c:'lcslm',t:'LCSLM · A game to change conversations',d:'A question card game that owned a color: 11M+ views on under $1k.',y:'2022—now',f:'brand',k:'Brand'},
  {s:'solaria/',c:'solaria',t:'SOLARIA · From a garage to number one',d:'Three people, a whiteboard and a solar company that decided to act like #1.',y:'2023—25',f:'brand ops',k:'Product marketing'},
  {s:'ailive/',c:'ailive',t:'aiLive · From one podcast to an industry revolution',d:'Something never seen before in Bolivia: a top-tier podcast that went to #1.',y:'2023',f:'brand ops',k:'Product growth'},
- {s:'sir-pieper/',c:'sir-pieper',t:'Sir Pieper · The family table',d:'A hospitality family, Bolivia\'s first craft brewery, and the cousin who never wanted a restaurant.',y:'2022—23',f:'brand',k:'Marketing'},
- {s:'hats/',c:'hats',t:'All the hats I\'ve worn',d:'Twenty of them, hand-drawn. Shuffle them, none is more important than the other.',y:'∞',f:'',k:'Just for fun',w:1}];
+ {s:'sir-pieper/',c:'sir-pieper',t:'Sir Pieper · The family table',d:'A hospitality family, Bolivia\'s first craft brewery, and the cousin who never wanted a restaurant.',y:'2022—23',f:'brand',k:'Marketing'},];
 const grid=document.getElementById('grid');
 grid.innerHTML=P.map(p=>`<a class="card${p.w?' wide':''}" data-f="${p.f}" href="${S+p.s}"><div class="im"><img loading="lazy" src="../img/covers/${p.c}.jpg" alt="${p.t}"></div><div class="go">↗</div><div class="meta"><div class="row"><span>${p.k}</span><span>${p.y}</span></div><h3>${p.t}</h3><p>${p.d}</p></div></a>`).join('');
 function filt(f){document.querySelectorAll('.f').forEach(b=>b.classList.toggle('on',b.dataset.f===f));grid.querySelectorAll('.card').forEach(c=>c.classList.toggle('hide',f!=='all'&&!c.dataset.f.split(' ').includes(f)))}
@@ -273,5 +290,11 @@ const toast=document.getElementById('toast');function cp(){navigator.clipboard&&
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});document.querySelectorAll('.rv').forEach(e=>io.observe(e));
 const links=[...document.querySelectorAll('.side nav a[href^="#"]')];const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
 addEventListener('scroll',()=>{let k=0;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<200)k=i});links.forEach((a,i)=>a.classList.toggle('on',i===k))},{passive:true});
+
+const dlg=document.getElementById('hatsDlg'),fr=document.getElementById('hatsFrame');
+document.getElementById('hatsOpen').onclick=()=>{if(!fr.src)fr.src=S+'hats/';dlg.showModal()};
+document.getElementById('hatsClose').onclick=()=>dlg.close();
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+fr.addEventListener('load',()=>{try{const r=fr.contentDocument.getElementById('rp');if(r)r.remove()}catch(e){}});
 </script>
 </body></html>
